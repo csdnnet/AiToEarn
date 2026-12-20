@@ -304,9 +304,11 @@ In your MCP settings, fill in the **MCP URL** and the **Auth Header** (`x-api-ke
 > Prerequisite: [Docker](https://docs.docker.com/get-docker/) installed. 3 commands, no manual database setup:
 
 ```bash
-git clone https://github.com/yikart/AiToEarn.git
+git clone https://github.com/csdnnet/AiToEarn.git
 cd AiToEarn
-# Configure the required authentication secrets and export JWT_SECRET as described in DOCKER_DEPLOYMENT_EN.md.
+# Git only stores templates. Copy them first, then fill in secrets and deploy URLs.
+node scripts/prepare-config.mjs
+# Edit .env and the two config.yaml files (and .env.production if you build the web image from source)
 docker compose up -d
 ```
 

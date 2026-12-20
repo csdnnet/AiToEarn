@@ -21,7 +21,13 @@ release
 *.njsproj
 *.sln
 *.sw?
-# .env
+# 本地部署配置：Git 只保留 *.example，真实文件不入库
+.env
+.env.*
+!.env.example
+!project/aitoearn-web/.env.production.example
+project/aitoearn-backend/apps/aitoearn-server/config/config.yaml
+project/aitoearn-backend/apps/aitoearn-ai/config/config.yaml
 
 #lockfile
 # package-lock.json

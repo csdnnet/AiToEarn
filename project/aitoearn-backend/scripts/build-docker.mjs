@@ -354,11 +354,15 @@ async function copyConfig(contextDir, projectName, verbose = false) {
     console.info(chalk.yellow('复制 assets 目录...'))
 
   const config = `apps/${projectName}/config/config.yaml`
-  if (await fs.pathExists(config)) {
+  const configExample = `apps/${projectName}/config/config.yaml.example`
+  const configSource = await fs.pathExists(config)
+    ? config
+    : (await fs.pathExists(configExample) ? configExample : '')
+  if (configSource) {
     const destPath = path.join(contextDir, 'config.yaml')
-    await fs.copy(config, destPath)
+    await fs.copy(configSource, destPath)
     if (verbose)
-      console.info(chalk.gray(`  ${config} -> ${destPath}`))
+      console.info(chalk.gray(`  ${configSource} -> ${destPath}`))
     if (verbose)
       console.info(chalk.green('config 复制完成'))
   }

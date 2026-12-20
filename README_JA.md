@@ -304,9 +304,11 @@ MCP 設定に **MCP アドレス** と **認証ヘッダー**（`x-api-key: your
 > 前提条件：[Docker](https://docs.docker.com/get-docker/) がインストール済み。3 コマンドで完結し、データベースの手動インストールは不要です：
 
 ```bash
-git clone https://github.com/yikart/AiToEarn.git
+git clone https://github.com/csdnnet/AiToEarn.git
 cd AiToEarn
-# 起動前に DOCKER_DEPLOYMENT_EN.md に従って認証キーを設定し、JWT_SECRET をエクスポートしてください。
+# Git にはテンプレートのみを置きます。先にコピーし、秘密情報とデプロイ先を記入してください。
+node scripts/prepare-config.mjs
+# .env と 2 つの config.yaml（ソースから Web をビルドする場合は .env.production も）を編集
 docker compose up -d
 ```
 

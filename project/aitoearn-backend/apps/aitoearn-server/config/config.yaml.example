@@ -1,3 +1,5 @@
+# 模板文件，可以提交到 Git。部署时复制为同目录的 config.yaml，再填写密钥、域名和存储地址。
+# Template only. Copy to config.yaml before deployment, then fill in secrets, domain, and storage URLs.
 port: 3002
 enableConfigLogging: false
 enableBadRequestDetails: true

@@ -304,9 +304,11 @@ AiToEarn 兼容所有支持 MCP 协议的 AI 助手。**根据 API Key 来源选
 > 前置条件：已安装 [Docker](https://docs.docker.com/get-docker/)。3 条命令搞定，无需手动安装数据库：
 
 ```bash
-git clone https://github.com/yikart/AiToEarn.git
+git clone https://github.com/csdnnet/AiToEarn.git
 cd AiToEarn
-# 启动前按 DOCKER_DEPLOYMENT_CN.md 配置必填认证密钥，并导出 JWT_SECRET。
+# Git 只提供模板。先复制出本地配置，再填写密钥和部署地址。
+node scripts/prepare-config.mjs
+# 编辑 .env、两个 config.yaml（以及如需源码构建前端时的 .env.production）
 docker compose up -d
 ```
 

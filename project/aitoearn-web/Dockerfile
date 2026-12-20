@@ -20,6 +20,8 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
+RUN if [ ! -f .env.production ] && [ -f .env.production.example ]; then cp .env.production.example .env.production; fi
+
 RUN pnpm build
 
 FROM base AS production
